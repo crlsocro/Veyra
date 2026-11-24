@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Veyra.Api/Veyra.Api.csproj" />
+  <Project Path="Veyra.Application/Veyra.Application.csproj" />
+  <Project Path="Veyra.Domain/Veyra.Domain.csproj" />
+  <Project Path="Veyra.Infrastructure/Veyra.Infrastructure.csproj" />
+  <Project Path="Veyra.Tests/Veyra.Tests.csproj" />
+</Solution>
