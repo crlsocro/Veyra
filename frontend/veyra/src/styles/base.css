@@ -1,0 +1,54 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font-family: "Inter Variable", sans-serif;
+  background: #090e19;
+  color: #f4f7ff;
+  color-scheme: dark;
+  --muted: #9aa7c0;
+  --border: #263044;
+  --c: #609aff;
+}
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% 0%, #101b31, transparent 65%);
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+summary,
+.upload,
+select {
+  cursor: pointer;
+}
+button {
+  border: none;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0;
+  font-weight: 500;
+  font-size: 14px;
+  transition: 0.18s;
+}
+button:hover {
+  color: white;
+  filter: brightness(1.19);
+}
+button:disabled {
+  opacity: 0.55;
+}
+svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.85;
+}

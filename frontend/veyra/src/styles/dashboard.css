@@ -1,0 +1,141 @@
+.cards,
+.columns,
+.summary {
+  display: grid;
+  gap: 20px;
+  margin-top: 30px;
+}
+.cards {
+  grid-template-columns: repeat(4, 1fr);
+}
+.card,
+section {
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: #121a2a;
+  min-width: 0;
+  padding: 25px;
+}
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: block;
+  text-align: left;
+  background:
+    radial-gradient(
+      ellipse at 100% 23%,
+      color-mix(in srgb, var(--c) 14%, transparent),
+      transparent 72%
+    ),
+    linear-gradient(120deg, #161f32, #111927);
+  padding: 24px 22px;
+}
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--c);
+}
+.cardName {
+  gap: 9px;
+  font-size: 16px;
+  font-weight: 560;
+}
+.cardName svg {
+  color: var(--c);
+}
+.art {
+  position: absolute;
+  right: 1%;
+  top: 6%;
+  width: 42%;
+  aspect-ratio: 1;
+  background: url(/art.png) 0 0/200% 200%;
+  mix-blend-mode: screen;
+  z-index: -1;
+}
+.art2 {
+  background-position: 100% 0;
+}
+.art3 {
+  background-position: 0 100%;
+  width: 39%;
+  right: 2%;
+}
+.art4 {
+  background-position: 100% 100%;
+}
+strong,
+.big {
+  display: block;
+  font-size: clamp(24px, 2.05vw, 32px);
+  letter-spacing: -1px;
+  font-weight: 660;
+  margin: 31px 0 6px;
+}
+em {
+  font-size: 0.7em;
+  font-style: normal;
+  font-weight: 550;
+  letter-spacing: -0.4px;
+}
+small {
+  display: block;
+  font-size: 14px;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+.meter {
+  height: 6px;
+  background: #293448;
+  border-radius: 10px;
+  margin-top: 22px;
+  overflow: hidden;
+}
+.meter div {
+  height: 100%;
+  border-radius: 10px;
+  background: var(--c);
+}
+.columns {
+  grid-template-columns: 1.65fr 1fr;
+  margin-top: 22px;
+}
+h2 {
+  font-size: 20px;
+  font-weight: 620;
+  letter-spacing: -0.55px;
+}
+.filters {
+  gap: 9px;
+}
+.select {
+  position: relative;
+  border-radius: 9px;
+}
+.select svg {
+  position: absolute;
+  right: 9px;
+  width: 15px;
+  top: 7px;
+  pointer-events: none;
+}
+select {
+  appearance: none;
+}
+.select select {
+  border: 0;
+  background: none;
+  padding: 8px 33px 8px 12px;
+  font-size: 14px;
+}
+option {
+  background: #141e31;
+}
+.big {
+  margin: 22px 0 0;
+  font-size: 27px;
+}
+.big small {
+  display: inline;
+  margin-left: 4px;
+}

@@ -1,0 +1,54 @@
+.chart {
+  display: flex;
+  flex-direction: column;
+}
+.graph {
+  position: relative;
+  margin: 33px 18px 36px 46px;
+  min-height: 196px;
+  flex: 1;
+  font-size: 13px;
+  color: var(--muted);
+}
+.graph svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.gridline {
+  position: absolute;
+  width: 100%;
+  border-top: 1px dashed #2f394b;
+}
+.gridline span {
+  position: absolute;
+  right: calc(100% + 14px);
+  transform: translateY(-55%);
+}
+.graph b,
+.graph small,
+aside {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.graph b {
+  background: var(--c);
+  border: 2px solid #131e32;
+  border-radius: 50%;
+  width: 11px;
+  height: 11px;
+}
+.graph small {
+  top: calc(100% + 26px);
+  font-size: 13px;
+}
+aside {
+  transform: translate(-50%, -135%);
+  color: #fff;
+  background: #293956;
+  padding: 8px;
+  border-radius: 8px;
+  white-space: nowrap;
+  pointer-events: none;
+}

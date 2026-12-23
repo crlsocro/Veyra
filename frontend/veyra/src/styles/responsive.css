@@ -1,0 +1,178 @@
+@media (max-width: 1120px) {
+  nav,
+  main {
+    width: 94%;
+  }
+  .tabs button {
+    padding: 0 10px;
+  }
+  .card,
+  section {
+    padding: 18px;
+  }
+  .cards,
+  .columns {
+    gap: 14px;
+  }
+  .columns {
+    grid-template-columns: 1.38fr 1fr;
+  }
+  .art {
+    width: 38%;
+    top: 10%;
+  }
+  .card:nth-child(3) strong {
+    font-size: 22px;
+  }
+  .row {
+    gap: 9px;
+  }
+  .row span {
+    font-size: 13px;
+  }
+}
+@media (max-width: 940px) {
+  .tabs {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #101929;
+    border-top: 1px solid var(--border);
+    z-index: 4;
+    justify-content: space-evenly;
+    padding: 9px 0 calc(9px + env(safe-area-inset-bottom));
+    gap: 0;
+  }
+  .tabs button {
+    flex-direction: column;
+    height: 55px;
+    font-size: 12px;
+    gap: 5px;
+    padding: 0 7px;
+  }
+  .logo {
+    margin-right: auto;
+  }
+  nav {
+    height: 65px;
+  }
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+  .art {
+    width: min(40%, 130px);
+    top: 2%;
+  }
+  .columns {
+    grid-template-columns: 1fr;
+  }
+  .summary {
+    grid-template-columns: 1fr 1.5fr;
+  }
+  main {
+    padding: 26px 0 120px;
+  }
+  .graph {
+    min-height: 210px;
+  }
+}
+@media (max-width: 650px) {
+  main,
+  nav {
+    width: 92%;
+  }
+  .intro {
+    align-items: start;
+    flex-direction: column;
+    gap: 21px;
+  }
+  .controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .cards,
+  .summary {
+    margin-top: 19px;
+    gap: 11px;
+  }
+  .summary {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    padding: 16px 13px;
+    border-radius: 16px;
+  }
+  .cardName {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .cardName svg {
+    width: 16px;
+  }
+  .art {
+    width: 36%;
+    top: 23%;
+    right: 1%;
+  }
+  .card strong,
+  .card:nth-child(3) strong {
+    margin-top: 30px;
+    font-size: 19px;
+  }
+  .card small {
+    font-size: 12px;
+  }
+  .meter {
+    margin-top: 15px;
+  }
+  .columns {
+    margin-top: 14px;
+  }
+  h2 {
+    font-size: 17px;
+  }
+  .chart .line {
+    flex-wrap: wrap;
+  }
+  .select select {
+    font-size: 13px;
+    padding: 7px 25px 7px 8px;
+  }
+  .select svg {
+    right: 5px;
+    top: 5px;
+  }
+  .filters {
+    gap: 5px;
+  }
+  .graph {
+    min-height: 165px;
+    margin-left: 36px;
+  }
+  .graph small,
+  .gridline {
+    font-size: 12px;
+  }
+  .summary .art {
+    width: 105px;
+    top: 3%;
+  }
+  .stats {
+    font-size: 16px;
+  }
+  .row span {
+    white-space: normal;
+    max-width: 31%;
+    text-align: right;
+  }
+  .tabs button {
+    font-size: 11px;
+  }
+  .big {
+    font-size: 23px;
+  }
+  .big small {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,131 @@
+header {
+  border-bottom: 1px solid #20293a;
+  background: #0c1220;
+}
+nav,
+main {
+  max-width: 1340px;
+  margin: auto;
+  width: 90%;
+}
+nav,
+.line,
+.filters,
+.controls,
+.date,
+.switch,
+.cardName,
+.tabs,
+.pair,
+.stats,
+footer {
+  display: flex;
+  align-items: center;
+}
+nav {
+  height: 80px;
+  gap: 22px;
+}
+.logo {
+  font-weight: 720;
+  font-size: 26px;
+  letter-spacing: -1.2px;
+}
+.logo svg {
+  width: 39px;
+  height: 38px;
+}
+.tabs {
+  margin: auto;
+  gap: 6px;
+}
+.tabs button {
+  height: 42px;
+  padding: 0 16px;
+  color: #a9b4cb;
+  border-radius: 11px;
+}
+.tabs button:hover,
+button.active {
+  color: #78abff;
+  background: #192c4c;
+}
+.tabs svg {
+  width: 18px;
+}
+.gear {
+  color: #b1bdd2;
+}
+.avatar {
+  height: 38px;
+  width: 38px;
+  background: linear-gradient(140deg, #344a78, #27375e);
+  border: 1px solid #455c8a;
+  color: #dfebff;
+  border-radius: 100%;
+}
+main {
+  padding: 42px 0;
+}
+.line,
+.stats,
+footer {
+  justify-content: space-between;
+  gap: 12px;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(28px, 2.65vw, 40px);
+  font-weight: 650;
+  letter-spacing: -1.35px;
+}
+h1 span,
+.text {
+  color: #7aabff;
+}
+.date,
+p,
+small,
+footer {
+  color: var(--muted);
+  font-weight: 420;
+}
+.date {
+  font-size: 15px;
+  gap: 9px;
+  margin-top: 10px;
+}
+.date svg {
+  width: 16px;
+}
+.controls {
+  gap: 14px;
+}
+.switch,
+.primary,
+.select {
+  background: #151e30;
+  border: 1px solid #2c374c;
+  border-radius: 11px;
+}
+.switch button {
+  height: 41px;
+  padding: 0 12px;
+}
+.switch svg {
+  width: 17px;
+  color: #b5c1d5;
+}
+.primary {
+  height: 43px;
+  border-color: #538aff;
+  background: linear-gradient(115deg, #427ffa, #3665e9);
+  box-shadow: 0 3px 15px #245af529;
+  padding: 0 18px;
+  color: white;
+  font-weight: 600;
+}
