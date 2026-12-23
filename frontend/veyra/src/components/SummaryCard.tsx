@@ -9,7 +9,7 @@ export function SummaryCard({ m }: { m: number }) {
     "",
     "av " + prefs.training + " økter denne uken",
     "av " + num(prefs.cal) + " kcal i dag",
-    "av " + num(prefs.work) + " timer i dag",
+    max[3] ? "av " + num(prefs.work) + " timer" : "Fri · 0 timer forventet",
     "av " + num(prefs.monthly) + " kr spart",
   ];
   const Icon = icons[m];

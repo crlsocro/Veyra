@@ -1,3 +1,9 @@
+import { MacroFields, useMacros } from "../nutrition/MacroFields";
+import { StrengthEditor, emptyExercise } from "../training/StrengthEditor";
+import { routines, nextWorkout } from "../training/progression";
+import { holiday } from "../work/holidays";
+import { useApp } from "../../context/AppContext";
+import { num, fmt, shift } from "../../utils/dates";
 import { useState } from "react";
 import { Trash2 } from "lucide-react";
 import { Entry } from "../../types/entry";
@@ -21,12 +27,34 @@ export function EntryForm({
   const [type, setType] = useState(entry?.type || types[moduleId]),
     [title, setTitle] = useState(entry?.title || ""),
     [inputValue, setValue] = useState(entry?.value.toString() || "");
+  const { rows, prefs, today } = useApp();
+  const [date, setDate] = useState(entry?.d || selectedDate);
+  const [source, setSource] = useState<Entry>();
+  const [exercises, setExercises] = useState(
+    entry?.exercises ?? (entry ? [] : [emptyExercise()]),
+  );
+  const options = routines(rows, date < today ? date : today);
+  const blocked = moduleId === 3 && date && holiday(date);
+  function repeat(id: string) {
+    const prior = options.find((item) => item.id === id);
+    setSource(prior);
+    setTitle(prior?.title ?? "");
+    setValue(prior ? String(prior.value) : "");
+    setExercises(
+      prior?.exercises
+        ? nextWorkout(prior.exercises, prefs.incrementKg)
+        : [emptyExercise()],
+    );
+  }
+  const macros = useMacros(entry?.macros);
+  const calculated = moduleId === 2 ? macros.kcal : undefined;
   const scanState = useMealScan(meals, entry?.img, setTitle, setValue);
   const { img, busy } = scanState;
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault();
+        if (blocked) return;
         let formData = new FormData(e.currentTarget),
           get = (key: string) => String(formData.get(key) || "");
         let t = get("t"),
@@ -34,7 +62,16 @@ export function EntryForm({
           value =
             moduleId === 3
               ? (mins(end) - mins(t) + 1440) % 1440
-              : Number(inputValue);
+              : (calculated ?? Number(inputValue));
+        if (
+          moduleId === 3 &&
+          end < t &&
+          end !== "00:00" &&
+          holiday(shift(date, 1))
+        ) {
+          alert("Neste dag er en helligdag. Sett sluttid senest til midnatt.");
+          return;
+        }
         if (moduleId === 3 && !value && entry?.value !== 0) {
           alert("Velg ulike start- og sluttider.");
           return;
@@ -47,10 +84,15 @@ export function EntryForm({
           type,
           t,
           value,
+          macros: moduleId === 2 ? macros.grams : undefined,
           end,
           img,
           km: type === "Løping" ? +get("km") : undefined,
           note: get("note"),
+          exercises:
+            type === "Styrke" && exercises.length
+              ? exercises.map((ex) => ({ ...ex, name: ex.name.trim() }))
+              : undefined,
         });
       }}
     >
@@ -67,12 +109,38 @@ export function EntryForm({
           </select>
         </label>
       ) : null}
+      {type === "Styrke" && !entry && options.length > 0 && (
+        <>
+          <label>
+            Gjenta økt
+            <select
+              value={source?.id ?? ""}
+              onChange={(e) => repeat(e.target.value)}
+            >
+              <option value="">Ny økt</option>
+              {options.map((item) => (
+                <option value={item.id} key={item.id}>
+                  {item.title} · {fmt(item.d)} · {item.t}
+                </option>
+              ))}
+            </select>
+          </label>
+          {source && (
+            <small>
+              Forslag fra sist + {num(prefs.incrementKg)} kg per sett med vekt.
+              Juster før du lagrer.
+            </small>
+          )}
+        </>
+      )}
       {moduleId === 2 && (
         <MealPhoto scanState={scanState} setValue={setValue} />
       )}{" "}
       <label>
         Navn
         <input
+          required={type === "Styrke"}
+          pattern={type === "Styrke" ? ".*\\S.*" : undefined}
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder={moduleId === 3 ? "Arbeidsdag" : type}
@@ -85,7 +153,11 @@ export function EntryForm({
             type="date"
             name="d"
             required
-            defaultValue={entry?.d || selectedDate}
+            value={date}
+            onChange={(e) => {
+              setDate(e.target.value);
+              if (source && e.target.value < source.d) repeat("");
+            }}
           />
         </label>
         <label>
@@ -100,6 +172,7 @@ export function EntryForm({
           />
         </label>
       </div>
+      {moduleId === 2 && <MacroFields state={macros} />}
       {moduleId === 3 ? (
         <>
           <label>
@@ -111,6 +184,11 @@ export function EntryForm({
               defaultValue={entry?.end || "16:00"}
             />
           </label>
+          {blocked && (
+            <small role="alert" className="holidayName">
+              {blocked} · Velg en annen arbeidsdag.
+            </small>
+          )}
           <small>Tidligere sluttid regnes som neste dag.</small>
         </>
       ) : (
@@ -122,10 +200,11 @@ export function EntryForm({
           }
           <input
             type="number"
-            min={moduleId === 4 ? 0.01 : 1}
-            step={moduleId === 4 ? 0.01 : 1}
+            min={moduleId === 2 ? 0 : moduleId === 4 ? 0.01 : 1}
+            step={moduleId === 4 || moduleId === 2 ? 0.01 : 1}
             required
-            value={inputValue}
+            readOnly={calculated !== undefined}
+            value={calculated ?? inputValue}
             onChange={(e) => setValue(e.target.value)}
           />
         </label>
@@ -143,19 +222,24 @@ export function EntryForm({
           />
         </label>
       )}
+      {type === "Styrke" && (
+        <StrengthEditor
+          exercises={exercises}
+          onChange={setExercises}
+          previous={source?.exercises}
+        />
+      )}
       {moduleId === 1 && (
         <label>
-          {type === "Styrke"
-            ? "Øvelser, sett, repetisjoner og vekt"
-            : "Notater"}
+          Notater
           <textarea
             name="note"
             defaultValue={entry?.note}
-            placeholder={type === "Styrke" ? "Knebøy 3 × 8, 70 kg" : ""}
+            placeholder="Valgfritt"
           />
         </label>
       )}
-      <button disabled={busy} className="primary">
+      <button disabled={busy || Boolean(blocked)} className="primary">
         Lagre
       </button>
       {entry && (

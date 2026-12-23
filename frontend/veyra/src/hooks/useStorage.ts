@@ -5,14 +5,24 @@ export function useStorage(today: string) {
   const [rows, setRows] = useState(saved.rows);
   const [prefs, setPreferences] = useState(saved.prefs);
   const [clock, setClock] = useState(saved.clock);
+  const [holdings, setHoldings] = useState(saved.holdings);
   useEffect(() => {
     try {
-      persistSnapshot({ rows, prefs, clock });
+      persistSnapshot({ rows, prefs, clock, holdings });
     } catch {
       alert(
         "Lagring mislyktes. Frigjør plass i nettleseren før du lukker siden.",
       );
     }
-  }, [rows, prefs, clock]);
-  return { rows, setRows, prefs, setPreferences, clock, setClock };
+  }, [rows, prefs, clock, holdings]);
+  return {
+    rows,
+    setRows,
+    prefs,
+    setPreferences,
+    clock,
+    setClock,
+    holdings,
+    setHoldings,
+  };
 }

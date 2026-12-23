@@ -1,3 +1,4 @@
+import { holiday, isWorkday } from "../features/work/holidays";
 import React from "react";
 import { useState, useEffect } from "react";
 import { Entry } from "../types/entry";
@@ -8,8 +9,16 @@ import { splitShift } from "../features/work/shifts";
 export function useAppState() {
   const [now, setNow] = useState(new Date()),
     today = date(now);
-  const { rows, setRows, prefs, setPreferences, clock, setClock } =
-    useStorage(today);
+  const {
+    rows,
+    setRows,
+    prefs,
+    setPreferences,
+    clock,
+    setClock,
+    holdings,
+    setHoldings,
+  } = useStorage(today);
   const [page, setPage] = useState(0),
     [selectedDate, setSelectedDate] = useState(today),
     [modal, setModal] = useState(0),
@@ -58,15 +67,25 @@ export function useAppState() {
     sum(entries(3)) + (selectedDate === today ? Math.max(0, elapsed) : 0),
     saving,
   ];
-  const max = [0, prefs.training, prefs.cal, prefs.work * 60, prefs.monthly];
+  const max = [
+    0,
+    prefs.training,
+    prefs.cal,
+    isWorkday(selectedDate) ? Math.round(prefs.work * 60) : 0,
+    prefs.monthly,
+  ];
   function stopShift() {
     const b = new Date();
-    const items = splitShift(clock, b);
+    const parts = splitShift(clock, b);
+    const items = parts.filter((item) => !holiday(item.d));
     setRows([...rows, ...items]);
     setClock(0);
     setSelectedDate(date(b));
     setMessage(
-      "Arbeidsdag lagret · " + duration(sum(items)) + " inkludert lunsj",
+      "Arbeidsdag lagret · " +
+        duration(sum(items)) +
+        " inkludert lunsj" +
+        (parts.length !== items.length ? " · Helligdager utelatt" : ""),
     );
   }
   const hasDemo = rows.some((r) => r.demo);
@@ -79,6 +98,8 @@ export function useAppState() {
     setPreferences,
     clock,
     setClock,
+    holdings,
+    setHoldings,
     page,
     selectedDate,
     setSelectedDate,

@@ -1,0 +1,142 @@
+.workoutMap + section {
+  margin-top: 20px;
+}
+.workoutMap > .line {
+  flex-wrap: wrap;
+}
+.workoutMap select {
+  font-size: 14px;
+  background: #1b2a45;
+  border: 1px solid #354866;
+  border-radius: 9px;
+  padding: 10px 14px;
+  max-width: 100%;
+  appearance: auto;
+}
+.muscleMap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: center;
+  margin: 16px 0;
+}
+.figures {
+  display: flex;
+  justify-content: center;
+  gap: 6%;
+  background: radial-gradient(ellipse, #1b3051, #0d1525);
+  border-radius: 16px;
+  padding: 12px;
+}
+.figures figure {
+  margin: 0;
+  width: 44%;
+  max-width: 140px;
+  text-align: center;
+}
+.figures figcaption {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #aabbd6;
+}
+.figures svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  fill: #425675;
+  stroke: #111f36;
+  stroke-width: 0.35;
+}
+.figures .primaryMuscle {
+  fill: #52caff;
+}
+.figures .supportMuscle {
+  fill: #b197ff;
+}
+.mapInfo {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.mapOptions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.mapOptions button {
+  border: 1px solid #354866;
+  border-radius: 9px;
+  padding: 7px 11px;
+  color: #c6d5ee;
+  max-width: 100%;
+}
+.mapOptions [aria-pressed="true"] {
+  color: #a8d8ff;
+  background: #1b365b;
+  border-color: #4179ba;
+}
+.mainKey b,
+.supportKey b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #52caff;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.supportKey b {
+  color: #b197ff;
+}
+.mainKey b:before,
+.supportKey b:before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.strength .muscleMap {
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 0;
+}
+.strength .figures figure {
+  max-width: 99px;
+}
+.strength .mapInfo {
+  gap: 10px;
+}
+.musclePicker {
+  margin: 12px 0;
+}
+.musclePicker label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 8px 0;
+}
+.musclePicker select {
+  width: 48%;
+  padding-block: 7px;
+  font-size: 14px;
+}
+.musclePicker small {
+  margin-top: 8px;
+}
+@media (max-width: 680px) {
+  .muscleMap {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .figures figure {
+    max-width: 110px;
+  }
+  .workoutMap select {
+    width: 100%;
+  }
+  .mapInfo {
+    gap: 12px;
+  }
+}

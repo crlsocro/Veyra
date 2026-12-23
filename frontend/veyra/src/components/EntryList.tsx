@@ -1,5 +1,6 @@
+import { formatPace } from "../features/training/running";
 import { Entry } from "../types/entry";
-import { fmt } from "../utils/dates";
+import { fmt, num } from "../utils/dates";
 import { label } from "../utils/entries";
 import { Badge } from "./Badge";
 import { useApp } from "../context/AppContext";
@@ -23,8 +24,25 @@ export function EntryList({
           <small>
             {r.d === today ? "I dag" : fmt(r.d)} · {r.t}
             {r.end ? " – " + r.end : ""}
+            {r.type === "Løping" && r.km
+              ? " · " + formatPace(r.value, r.km) + " min/km"
+              : ""}
+            {r.exercises?.length
+              ? " · " +
+                r.exercises.reduce(
+                  (count, exercise) => count + exercise.sets.length,
+                  0,
+                ) +
+                " sett"
+              : ""}
             {r.m === 4 ? " · " + r.type : ""}
           </small>
+          {r.macros && (
+            <small>
+              {num(r.macros.protein)} g protein · {num(r.macros.fat)} g fett ·{" "}
+              {num(r.macros.carbs)} g karb.
+            </small>
+          )}
         </div>
         <span>{label(r)}</span>
       </button>

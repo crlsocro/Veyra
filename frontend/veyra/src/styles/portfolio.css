@@ -1,0 +1,190 @@
+.portfolio + section {
+  margin-top: 20px;
+}
+.portfolioHeader,
+.portfolioHeader > div,
+.portfolioControls,
+.valuation > .line,
+.holdingForm > .line {
+  flex-wrap: wrap;
+}
+.portfolioHeader h2,
+.portfolioHeader > div,
+.portfolioControls > div,
+.holding {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.portfolioHeader h2 svg,
+.gain {
+  color: #42daba;
+}
+.portfolioHeader h2 svg {
+  height: 24px;
+  width: 24px;
+}
+.portfolio p {
+  margin-bottom: 0;
+}
+.holdingForm {
+  border-radius: 14px;
+  border: 1px solid #31405b;
+  background: #0e1625;
+  padding: 18px;
+}
+.holdingForm > label {
+  max-width: 260px;
+}
+.quoteGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.quoteGrid label {
+  overflow-wrap: anywhere;
+}
+.portfolioGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+  gap: 30px;
+  margin-top: 24px;
+}
+.portfolioControls select {
+  appearance: auto;
+  background: #1b263d;
+  border: 1px solid #34445e;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  max-width: 100%;
+}
+.portfolioControls > div {
+  gap: 3px;
+}
+.portfolioControls button {
+  padding: 7px 9px;
+  color: #a9b7d0;
+  border-radius: 8px;
+}
+.portfolioControls [aria-pressed="true"] {
+  color: #73edd6;
+  background: #163c41;
+}
+.holdings {
+  border-left: 1px solid var(--border);
+  padding-left: 22px;
+}
+.holding {
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+}
+.holding button:first-child {
+  flex: 1;
+  justify-content: space-between;
+  text-align: left;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.holding b {
+  white-space: nowrap;
+}
+.holding small {
+  margin-top: 5px;
+  font-size: 13px;
+}
+.holding [aria-pressed="true"] {
+  color: #62e6d0;
+}
+.holding svg {
+  width: 16px;
+  color: #a2b2cd;
+}
+.valuation strong {
+  margin: 14px 0 6px;
+  font-size: 28px;
+}
+.valuation b {
+  font-size: 15px;
+}
+.portfolio .loss {
+  color: #ff939f;
+}
+.valuePlot {
+  height: 180px;
+  position: relative;
+  margin: 18px 6px 6px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #29364b 0px,
+    transparent 1px,
+    transparent 25%
+  );
+  touch-action: pan-y;
+}
+.valuePlot svg {
+  width: 100%;
+  height: 100%;
+}
+.valuePlot span {
+  position: absolute;
+  background: #42daba;
+  border: 2px solid #132233;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.valuePlot output {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  padding: 8px 10px;
+  background: #263952;
+  border-radius: 8px;
+  font-size: 13px;
+  pointer-events: none;
+}
+.valuation > small:last-of-type,
+.portfolio details,
+.portfolio details .line {
+  margin-top: 12px;
+}
+@media (max-width: 960px) {
+  .portfolioGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .holdings {
+    border: 0;
+    padding: 0;
+  }
+}
+@media (max-width: 520px) {
+  .portfolioHeader > div {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .portfolio .primary {
+    padding: 0 10px;
+  }
+  .portfolioHeader button {
+    font-size: 13px;
+  }
+  .holdingForm {
+    padding: 12px;
+  }
+  .valuation strong {
+    font-size: 23px;
+  }
+  .holding b {
+    white-space: normal;
+    text-align: right;
+  }
+  .portfolioControls button {
+    padding: 7px;
+  }
+  .valuation > .line {
+    gap: 5px;
+  }
+}

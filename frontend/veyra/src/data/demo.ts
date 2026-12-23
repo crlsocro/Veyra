@@ -1,3 +1,4 @@
+import { isWorkday } from "../features/work/holidays";
 import { Entry } from "../types/entry";
 import { types } from "../config/modules";
 import { pad, day, shift, mins } from "../utils/dates";
@@ -30,7 +31,7 @@ export function demo(today: string) {
     });
   }
   for (let i = -29; i < 0; i++) {
-    if (day(shift(today, i)).getDay() % 6)
+    if (isWorkday(shift(today, i)))
       add(3, i, "08:00", "Arbeidsdag", 480 + (i % 4) * 8 + 20);
     add(2, i, "12:00", "Dagens måltider", 1850 + ((i * i * 37) % 650));
     if (i % 7 !== -3 && i % 7 !== -6)
@@ -44,9 +45,28 @@ export function demo(today: string) {
         i % 2 ? undefined : 6,
       );
   }
+  for (const item of rows)
+    if (item.type === "Styrke")
+      item.exercises = [
+        {
+          name: "Benkpress",
+          sets: [
+            { reps: 8, kg: 60 },
+            { reps: 8, kg: 60 },
+            { reps: 6, kg: 62.5 },
+          ],
+        },
+        {
+          name: "Roing",
+          sets: [
+            { reps: 10, kg: 40 },
+            { reps: 10, kg: 40 },
+          ],
+        },
+      ];
   add(1, 0, "06:30", "Morgenløp", 42, "Løping", 6.4);
   add(2, 0, "07:30", "Havregrøt med bær", 485);
-  add(3, 0, "08:00", "Arbeidsdag", 375);
+  if (isWorkday(today)) add(3, 0, "08:00", "Arbeidsdag", 375);
   add(2, 0, "11:45", "Kyllingsalat med pasta", 635);
   add(2, 0, "14:30", "Smoothie med banan", 320);
   for (let j = 0; j < 6; j++) {

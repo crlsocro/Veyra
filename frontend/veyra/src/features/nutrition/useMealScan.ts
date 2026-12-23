@@ -78,9 +78,9 @@ export function useMealScan(
       } catch {}
       const { createWorker } = await import("tesseract.js");
       const worker = await createWorker("eng", 1, {
-        workerPath: "/ocr/worker.min.js",
-        corePath: "/ocr/tesseract-core-lstm.wasm.js",
-        langPath: location.origin + "/ocr",
+        workerPath: new URL("ocr/worker.min.js", document.baseURI).href,
+        corePath: new URL("ocr/tesseract-core-lstm.wasm.js", document.baseURI).href,
+        langPath: new URL("ocr", document.baseURI).href,
         workerBlobURL: false,
       });
       try {

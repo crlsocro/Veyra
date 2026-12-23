@@ -30,7 +30,9 @@ export function Chart({
     Math.max(
       1,
       Math.ceil(
-        Math.max(...values) / 4 / (metric === 2 ? 250 : metric === 4 ? 500 : 10),
+        Math.max(...values) /
+          4 /
+          (metric === 2 ? 250 : metric === 4 ? 500 : 10),
       ),
     ) * (metric === 2 ? 250 : metric === 4 ? 500 : 10);
   const x = (i: number) => (i * 600) / (days - 1),

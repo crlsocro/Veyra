@@ -1,3 +1,4 @@
+import { WorkCalendar } from "./WorkCalendar";
 import { shift, month, monday, fmt, duration } from "../../utils/dates";
 import { totals } from "./reports";
 import { useApp } from "../../context/AppContext";
@@ -31,8 +32,9 @@ export function WorkReport() {
       </div>
       <p>
         {fmt(start)} – {fmt(end)} · {end < today ? "Avsluttet" : "Hittil"} ·
-        Mandag–fredag
+        Helligdager er fridager
       </p>
+      <WorkCalendar />
       <div className="stats">
         {[report.actual, report.target, report.diff].map((v, i) => (
           <div key={i}>

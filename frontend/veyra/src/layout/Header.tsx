@@ -46,9 +46,7 @@ export function Header() {
           <Settings size={21} />
         </button>
         <button className="avatar" onClick={() => setModal(6)}>
-          {prefs.name === "Christian"
-            ? "CL"
-            : prefs.name.slice(0, 2).toUpperCase()}
+          {prefs.name.slice(0, 2).toUpperCase()}
         </button>
       </nav>
     </header>

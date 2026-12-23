@@ -1,0 +1,94 @@
+.nutritionDetails {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+  margin-top: 20px;
+}
+.nutritionDetails details {
+  margin-top: 14px;
+}
+.nutritionDetails details .line {
+  margin-top: 12px;
+}
+.nutritionDetails form button {
+  white-space: nowrap;
+}
+.bmi,
+.macroEditor output {
+  color: #ffb27f;
+  font-weight: 600;
+}
+.macroGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0;
+}
+.macroGrid b {
+  display: block;
+  font-size: 21px;
+  margin: 5px 0;
+}
+.macroGrid > div:first-child b {
+  color: #79acff;
+}
+.macroGrid > div:nth-child(2) b {
+  color: #ffab6f;
+}
+.macroGrid > div:last-child b {
+  color: #bf9bff;
+}
+.macroBar {
+  display: flex;
+  background: #2a354b;
+  overflow: hidden;
+  border-radius: 8px;
+  height: 7px;
+  margin-bottom: 14px;
+}
+.macroBar span:first-child {
+  background: #79acff;
+}
+.macroBar span:nth-child(2) {
+  background: #ffab6f;
+}
+.macroBar span:last-child {
+  background: #bf9bff;
+}
+.macroGrid label {
+  font-size: 13px;
+  align-content: end;
+  overflow-wrap: anywhere;
+}
+.macroEditor {
+  min-width: 0;
+}
+.macroEditor button {
+  margin-top: 8px;
+}
+.macroEditor input {
+  padding: 10px 6px;
+}
+input[readonly] {
+  color: #ffb27f;
+}
+@media (max-width: 850px) {
+  .nutritionDetails {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 14px;
+  }
+}
+@media (max-width: 480px) {
+  .macroGrid {
+    grid-template-columns: 1fr 1fr 1.35fr;
+    gap: 6px;
+  }
+  .macroGrid small,
+  .macroGrid label {
+    font-size: 12px;
+  }
+  .macroGrid b {
+    font-size: 18px;
+  }
+}
